@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <style>
 body{display:flex;flex-direction:column;min-height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);transition:background .3s}
 body.good{background:#1f7a46}
@@ -26,6 +26,8 @@ input{min-height:56px;padding:12px 16px;border:2px solid #d9cfbd;border-radius:1
 #code{text-transform:uppercase;letter-spacing:.2em;font:800 32px/1 "Baloo 2",sans-serif}
 .err{color:#ffd0d6;font-weight:800;min-height:1.5em;margin:0}
 .qmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;color:var(--mute)}
+.qmeta .qcat{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.qmeta .qcat .cat{font-size:14px;color:#fff}
+#play{align-self:center}
 .qmeta .tm{font:800 28px/1 "Baloo 2",sans-serif;color:var(--ink);min-width:2ch;text-align:right}
 .qtext{font:800 clamp(20px,5.6vw,26px)/1.2 "Baloo 2",sans-serif;text-wrap:balance}
 .grid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(110px,1fr);gap:12px}
@@ -49,8 +51,8 @@ input{min-height:56px;padding:12px 16px;border:2px solid #d9cfbd;border-radius:1
 <div class="conn" id="conn" role="status">Brak połączenia, ponawiam…</div>
 <div class="top" id="top" hidden><span class="nm" id="tname"></span><span class="sc" id="tscore">0</span></div>
 <main id="app"><div class="center"><p class="mute">Ładowanie…</p></div></main>
-<script src="supabase.js?v=7"></script>
-<script src="common.js?v=7"></script>
+<script src="supabase.js?v=8"></script>
+<script src="common.js?v=8"></script>
 <script>
 {
 const {esc,SHAPES,NAMES}=Q;
@@ -138,15 +140,18 @@ function wait(){
   document.getElementById("rename").onclick=()=>{renaming=true;lastKey="";render()};
 }
 
+const catChip=()=>S.q&&S.q.cat?`<span class="cat ${esc(S.q.catKey)}">${esc(S.q.cat)}</span>`:"";
+let playingI=-1;
 function question(){
-  app.innerHTML=`<div class="qmeta"><span>Pytanie ${S.i+1} z ${S.total}</span><span class="tm" id="tm">${Math.ceil(Q.left()/1000)}</span></div>
+  app.innerHTML=`<div class="qmeta"><span class="qcat">${catChip()}<span>Pytanie ${S.i+1} z ${S.total}</span></span><span class="tm" id="tm">${Math.ceil(Q.left()/1000)}</span></div>
   <div class="qtext">${esc(S.q.text)}</div>
+  ${S.q.music?`<button class="play" id="play" type="button">${playingI===S.i?"♪ Gra melodia…":"▶ Posłuchaj melodii"}</button>`:""}
   <div class="grid">${S.q.options.map((o,j)=>`<button class="ans c${j}" data-c="${j}" aria-label="${NAMES[j]}: ${esc(o)}">${SHAPES[j]}<span>${esc(o)}</span></button>`).join("")}</div>`;
 }
 
 function sent(){
   const j=pending?pending.choice:(myChoice[S.i]??null);
-  app.innerHTML=`<div class="center">${j!==null?`<div class="chosen c${j} pop">${SHAPES[j]}</div>`:""}<h1>Odpowiedź wysłana</h1>
+  app.innerHTML=`<div class="center">${catChip()}${j!==null?`<div class="chosen c${j} pop">${SHAPES[j]}</div>`:""}<h1>Odpowiedź wysłana</h1>
   ${j!==null?`<p style="margin:0;font-size:18px">${esc(S.q.options[j])}</p>`:""}<p class="mute" style="margin:0">Czekamy na resztę graczy…</p><div class="dots" aria-hidden="true"><span></span><span></span><span></span></div></div>`;
 }
 
@@ -156,7 +161,7 @@ function result(mine,rank){
   const head=L.correct?"Dobrze!":L.choice===null?"Brak odpowiedzi":"Niestety…";
   const correct=S.q&&S.q.correct!==null?S.q.options[S.q.correct]:null;
   const ahead=S.players.filter(x=>x.score>mine.score).pop();
-  app.innerHTML=`<div class="center"><h1 class="pop">${head}</h1>
+  app.innerHTML=`<div class="center">${catChip()}<h1 class="pop">${head}</h1>
   ${L.correct?`<div class="big pop">+${L.gain}</div>${L.bonus?`<span class="pill">Seria ${mine.streak} z rzędu: +${L.bonus}</span>`:""}`:(correct?`<p style="margin:0;font-size:18px">Poprawna odpowiedź: <strong>${esc(correct)}</strong></p>`:"")}
   <div class="card"><div class="disp" style="font-size:40px">${rank}. miejsce</div><div style="font-weight:700">z ${S.players.length} graczy · ${mine.score} pkt</div>
   ${ahead?`<p style="margin:8px 0 0;color:#5b5243">Do miejsca wyżej (${esc(ahead.name)}) brakuje Ci ${ahead.score-mine.score} pkt.</p>`:S.players.length>1?`<p style="margin:8px 0 0;color:#5b5243">Prowadzisz!</p>`:""}</div>
@@ -183,6 +188,8 @@ function end(mine,rank){
 }
 
 app.addEventListener("click",e=>{
+  const pl=e.target.closest("#play");
+  if(pl&&S&&S.q&&S.q.music){const i=S.i;playingI=i;pl.textContent="♪ Gra melodia…";Q.playMelody(S.q.music,()=>{if(playingI===i){playingI=-1;const b=document.getElementById("play");if(b)b.textContent="▶ Posłuchaj melodii"}});return}
   const b=e.target.closest("[data-c]");if(!b||!S||S.phase!=="question"||pending)return;
   const c=+b.dataset.c;
   if(navigator.vibrate)try{navigator.vibrate(30)}catch(_){}

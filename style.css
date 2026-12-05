@@ -26,7 +26,7 @@ h1,h2,h3,.disp{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;letter
 .ans.dim{opacity:.28}
 .ans.right{outline:5px solid #fff;outline-offset:3px}
 .cat{display:inline-block;padding:4px 14px;border-radius:99px;font-weight:800;font-size:15px;background:var(--red);color:#fff}
-.cat.bajki{background:#c2185b}.cat.mat{background:#1f6fc5}.cat.fiz{background:#6c4ab6}.cat.swiat{background:#1f7a8c}.cat.staro{background:#8d5a2b}.cat.kuch{background:#c77800}
+.cat.krym{background:#37474f}.cat.logika{background:#1f6fc5}.cat.sred{background:#8d5a2b}.cat.muz{background:#c2185b}.cat.pop{background:#6c4ab6}.cat.przys{background:#2e7d32}
 .panel{background:var(--deep);border-radius:18px;padding:22px}
 .fact{padding:14px 18px;border-radius:14px;background:#fff6dc;color:var(--cardink);border:2px solid var(--gold)}
 .fact strong{color:#8a6100}
@@ -59,3 +59,7 @@ table.stats tr.me td{background:color-mix(in srgb,var(--gold) 18%,transparent)}
 @media(max-width:600px){table.stats th,table.stats td{padding:8px 5px;font-size:14px}}
 .stats-note{font-size:13px;color:var(--mute);margin:8px 0 0}
 .ver{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--gold);color:#3a2a00;font-weight:800;font-size:14px}
+
+.play{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 18px;background:#c2185b;color:#fff;font:800 17px/1.1 "Nunito",system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.play:active{transform:translateY(2px);box-shadow:none}
+.play.on{background:#8e0f42}

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <style>
 body{display:flex;flex-direction:column;min-height:100%;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .sky{position:relative;flex:none;height:clamp(100px,13vw,160px);padding-top:env(safe-area-inset-top);background:linear-gradient(#051d15,#0d3b2c);overflow:hidden}
@@ -98,10 +98,10 @@ legend{font-weight:800;margin-bottom:8px}
 </header>
 <main id="app"><p class="mute">Przygotowuję pokój…</p></main>
 <div class="conn" id="conn" role="status">Brak połączenia z internetem. Ponawiam…</div>
-<script src="supabase.js?v=7"></script>
-<script src="qrcode.js?v=7"></script>
-<script src="questions.js?v=7"></script>
-<script src="common.js?v=7"></script>
+<script src="supabase.js?v=8"></script>
+<script src="qrcode.js?v=8"></script>
+<script src="questions.js?v=8"></script>
+<script src="common.js?v=8"></script>
 <script>
 {
 const {esc,SHAPES}=Q,{CATS,QUESTIONS}=window.QUIZ;
@@ -119,6 +119,9 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 function fresh(){return{code:Q.roomCode(),phase:"lobby",settings:{count:15,time:20,cats:Object.keys(CATS)},order:[],perms:[],i:-1,started:0,deadline:0,players:{},answers:{},me:null}}
 let G=Q.store.get("quizHostState");
 if(!G||!G.code||!G.players)G=fresh();
+// po zmianie pytań w nowej wersji: usuń stare kategorie i przerwaną grę
+G.settings.cats=(G.settings.cats||[]).filter(k=>CATS[k]);if(!G.settings.cats.length)G.settings.cats=Object.keys(CATS);
+if(G.phase!=="lobby"&&G.order.some(k=>!QUESTIONS[k])){G.phase="lobby";G.i=-1;G.order=[];G.answers={}}
 const seen={};               // id -> ostatni sygnał od gracza (tylko w pamięci)
 for(const id in G.players)seen[id]=Date.now();
 const save=()=>Q.store.set("quizHostState",G);
@@ -135,7 +138,7 @@ function pub(){
   const c=cur(),showAns=G.phase==="reveal",inQ=G.phase==="question"||G.phase==="reveal";
   return{code:G.code,phase:G.phase,i:G.i,total:G.order.length,time:G.settings.time,
     remaining:G.phase==="question"?Math.max(0,G.deadline-Date.now()):0,done:done(),
-    q:c&&inQ?{text:c.q.q,cat:CATS[c.q.c],catKey:c.q.c,options:c.options,correct:showAns?c.correct:null,fact:showAns?c.q.f:null}:null,
+    q:c&&inQ?{text:c.q.q,cat:CATS[c.q.c],catKey:c.q.c,options:c.options,correct:showAns?c.correct:null,fact:showAns?c.q.f:null,music:c.q.m||null}:null,
     players:ranking().map(p=>({id:p.id,name:p.name,score:p.score,streak:p.streak,ok:p.ok,best:p.best,avg:p.avg,last:G.phase==="question"?null:p.last,answered:!!G.answers[p.id]}))};
 }
 
@@ -194,8 +197,11 @@ function next(){
   if(G.i>=G.order.length){G.phase="end";return changed()}
   G.phase="question";G.answers={};G.started=Date.now();G.deadline=G.started+G.settings.time*1000;
   Q.setRemaining(G.settings.time*1000);
+  Q.stopMelody();
   changed();
+  const m=cur().q.m;if(m)playing=true,Q.playMelody(m,()=>{playing=false;if(G.phase==="question"||G.phase==="reveal")render()}),render();
 }
+let playing=false;
 function reveal(){
   if(G.phase!=="question")return;
   G.phase="reveal";
@@ -255,7 +261,7 @@ function question(){
   for(const a of Object.values(G.answers))counts[a.choice]++;
   const answered=Object.keys(G.answers).length,act=activeIds().length;
   const my=G.me?G.answers[G.me]:null,canPlay=G.me&&G.players[G.me]&&!rev&&!my;
-  app.innerHTML=`<div class="qhead"><span class="cat ${esc(c.q.c)}">${esc(CATS[c.q.c])}</span><span class="qnum">Pytanie ${G.i+1} z ${G.order.length}</span></div>
+  app.innerHTML=`<div class="qhead"><span class="cat ${esc(c.q.c)}">${esc(CATS[c.q.c])}</span><span class="qnum">Pytanie ${G.i+1} z ${G.order.length}</span>${c.q.m?`<button class="play${playing?" on":""}" data-act="play">${playing?"♪ Gra melodia…":"▶ Odtwórz melodię"}</button>`:""}</div>
   <section class="qcard"><h2>${esc(c.q.q)}</h2></section>
   <div class="mid${rev?" rev":""}">${rev?`<div></div><div class="fact pop"><strong>Odpowiedź: ${esc(c.options[c.correct])}.</strong> ${esc(c.q.f)}</div><div class="cnt"><b>${answered}</b>odpowiedzi</div>`
   :`<div class="timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#1c5843" stroke-width="10"/><circle id="ring" cx="50" cy="50" r="44" fill="none" stroke="var(--gold)" stroke-width="10" stroke-linecap="round" stroke-dasharray="276.5"/></svg><b id="tm">${Math.ceil(Math.max(0,G.deadline-Date.now())/1000)}</b></div><div class="kbd" style="text-align:center">${canPlay?"Ty też grasz: stuknij swoją odpowiedź.":my?"Twoja odpowiedź jest zapisana.":""}</div><div class="cnt"><b>${answered}<span class="mute" style="font-size:.5em"> / ${act}</span></b>odpowiedzi</div>`}</div>
@@ -287,7 +293,8 @@ app.addEventListener("click",e=>{
   if(t.name==="time"){G.settings.time=+t.value;return changed()}
   if(t.name==="cat"){const cats=[...app.querySelectorAll("input[name=cat]:checked")].map(x=>x.value);if(!cats.length){e.preventDefault();return}G.settings.cats=cats;return changed()}
   const a=t.dataset.act;
-  if(a==="start")start();else if(a==="next")next();else if(a==="skip")reveal();else if(a==="lobby")toLobby();
+  if(a==="play"){playing=true;Q.playMelody(cur().q.m,()=>{playing=false;render()});render()}
+  else if(a==="start")start();else if(a==="next")next();else if(a==="skip")reveal();else if(a==="lobby")toLobby();
   else if(a==="copy"){navigator.clipboard?.writeText(joinUrl()).then(()=>{t.textContent="Skopiowano!"},()=>{t.textContent="Nie udało się skopiować"})}
   else if(a==="newroom"){Q.store.set("quizHostState",null);location.reload()}
 });

@@ -2,7 +2,7 @@
 // Łączność na żywo: Supabase Realtime (kanał broadcast, bez bazy danych).
 // Tryb testowy bez internetu: dopisz do adresu ?local=1 (działa między kartami jednej przeglądarki).
 window.Q = {
-  VERSION: "Nowa wersja 7 · 60 pytań w 6 kategoriach",
+  VERSION: "Nowa wersja 8 · nowe kategorie i muzyka",
   SUPABASE_URL: "https://btkqywzhcdpimbsvrwfd.supabase.co",
   SUPABASE_KEY: "sb_publishable_malGfzTjMgNQ2MGKzQh7EQ_qikTTY_r",
 
@@ -64,6 +64,44 @@ window.Q = {
     return out.length ? `<div class="awards">${out.map(([t, n, d]) => `<div class="award pop"><span>${t}</span><b>${n}</b><small>${d}</small></div>`).join("")}</div>` : "";
   },
 
+  // ---- muzyka: melodie grane w przeglądarce (Web Audio), bez plików z nagraniami ----
+  // Telefony grają dźwięk dopiero po dotknięciu ekranu, więc unlockAudio() wołamy przy każdym kliknięciu.
+  audio: null, _voices: [],
+  unlockAudio() {
+    try {
+      if (!this.audio) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; this.audio = new AC(); }
+      if (this.audio.state === "suspended") this.audio.resume();
+    } catch (e) {}
+    return this.audio;
+  },
+  freq(n) {
+    const m = /^([A-G])(#|b)?(\d)$/.exec(n); if (!m) return 0;
+    const midi = 12 * (+m[3] + 1) + { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0);
+    return 440 * 2 ** ((midi - 69) / 12);
+  },
+  stopMelody() { for (const o of this._voices) try { o.stop(); } catch (e) {} this._voices = []; clearTimeout(this._endT); },
+  // m = {bpm, notes:"E4 E4:.5 R:.5 …"}; zwraca czas trwania w sekundach
+  playMelody(m, onEnd) {
+    const ac = this.unlockAudio(); if (!ac || !m) return 0;
+    this.stopMelody();
+    const beat = 60 / (m.bpm || 100), out = ac.createGain(); out.gain.value = 0.25; out.connect(ac.destination);
+    let t = ac.currentTime + 0.08;
+    for (const tok of m.notes.trim().split(/\s+/)) {
+      const [n, len] = tok.split(":"), d = (len ? parseFloat(len) : 1) * beat, f = this.freq(n);
+      if (f) {
+        const o = ac.createOscillator(), g = ac.createGain(), end = t + d * 0.92;
+        o.type = "triangle"; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(1, t + 0.015);
+        g.gain.setValueAtTime(1, Math.max(t + 0.02, end - 0.05)); g.gain.exponentialRampToValueAtTime(0.0001, end);
+        o.connect(g); g.connect(out); o.start(t); o.stop(end + 0.02); this._voices.push(o);
+      }
+      t += d;
+    }
+    const dur = t - ac.currentTime;
+    this._endT = setTimeout(() => { this._voices = []; onEnd && onEnd(); }, dur * 1000);
+    return dur;
+  },
+
   deadline: 0,
   setRemaining(ms) { this.deadline = performance.now() + ms; },
   left() { return Math.max(0, this.deadline - performance.now()); },
@@ -74,3 +112,4 @@ window.Q = {
   }
 };
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Q._wlWanted) Q.keepAwake(); });
+document.addEventListener("pointerdown", () => Q.unlockAudio(), true);
