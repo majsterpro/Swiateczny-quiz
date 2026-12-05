@@ -2,7 +2,7 @@
 // Łączność na żywo: Supabase Realtime (kanał broadcast, bez bazy danych).
 // Tryb testowy bez internetu: dopisz do adresu ?local=1 (działa między kartami jednej przeglądarki).
 window.Q = {
-  VERSION: "Nowa wersja 9 · 42 pytania w 6 nowych kategoriach",
+  VERSION: "Nowa wersja 10 · nowe kategorie i punkty za kategorie",
   SUPABASE_URL: "https://btkqywzhcdpimbsvrwfd.supabase.co",
   SUPABASE_KEY: "sb_publishable_malGfzTjMgNQ2MGKzQh7EQ_qikTTY_r",
 
@@ -52,6 +52,22 @@ window.Q = {
   },
   statsTable(list, done, meId) {
     return `<div class="scroll"><table class="stats"><thead><tr><th>#</th><th>Gracz</th><th>Dobrze</th><th title="Najdłuższa seria dobrych odpowiedzi">Seria</th><th title="Średni czas dobrej odpowiedzi">Czas</th><th>Pkt</th></tr></thead><tbody>${list.map(p => `<tr${p.id === meId ? ' class="me"' : ""}><td>${this.rk(list, p)}.</td><td class="nmc">${this.esc(p.name)}</td><td>${p.ok || 0}/${done}</td><td>${p.best || 0}</td><td>${p.avg ? this.sec(p.avg) : "–"}</td><td><b>${p.score}</b></td></tr>`).join("")}</tbody></table></div><p class="stats-note">Seria: najwięcej dobrych odpowiedzi z rzędu. Czas: średni czas dobrej odpowiedzi.</p>`;
+  },
+  // podział punktów na kategorie: cats = [{k, name, n}], gracze mają cp {kat: pkt} i co {kat: dobre}
+  catStats(list, cats, meId) {
+    if (!cats || !cats.length || !list.length) return "";
+    const pts = (p, k) => (p.cp && p.cp[k]) || 0, ok = (p, k) => (p.co && p.co[k]) || 0;
+    const box = c => {
+      const s = list.slice().sort((a, b) => pts(b, c.k) - pts(a, c.k) || ok(b, c.k) - ok(a, c.k) || a.name.localeCompare(b.name, "pl"));
+      const place = p => 1 + s.filter(x => pts(x, c.k) > pts(p, c.k)).length;
+      let shown = s.slice(0, 3); const me = s.find(p => p.id === meId);
+      if (me && !shown.includes(me)) shown = shown.concat(me);
+      const top = pts(s[0], c.k);
+      return `<div class="cbox"><div class="ch"><span class="cat ${this.esc(c.k)}">${this.esc(c.name)}</span><small>${c.n} ${c.n === 1 ? "pytanie" : c.n < 5 ? "pytania" : "pytań"}</small></div>${top > 0
+        ? shown.map(p => `<div class="crow${p.id === meId ? " me" : ""}"><span>${place(p)}.</span><span class="cn">${this.esc(p.name)}${p.id === meId ? " (Ty)" : ""}</span><span class="co">${ok(p, c.k)}/${c.n}</span><b>${pts(p, c.k)}</b></div>`).join("")
+        : `<div class="crow"><span></span><span class="cn mute">Nikt nie zdobył tu punktów</span></div>`}</div>`;
+    };
+    return `<div class="panel"><h3 class="disp" style="font-size:24px;margin-bottom:10px">Punkty w kategoriach</h3><div class="cstats">${cats.map(box).join("")}</div><p class="stats-note">Liczby: dobre odpowiedzi w kategorii i zdobyte w niej punkty (z bonusem za serię).</p></div>`;
   },
   awards(list) {
     const out = [], names = arr => arr.map(p => this.esc(p.name)).join(", ");

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <style>
 body{display:flex;flex-direction:column;min-height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);transition:background .3s}
 body.good{background:#1f7a46}
@@ -51,8 +51,8 @@ input{min-height:56px;padding:12px 16px;border:2px solid #d9cfbd;border-radius:1
 <div class="conn" id="conn" role="status">Brak połączenia, ponawiam…</div>
 <div class="top" id="top" hidden><span class="nm" id="tname"></span><span class="sc" id="tscore">0</span></div>
 <main id="app"><div class="center"><p class="mute">Ładowanie…</p></div></main>
-<script src="supabase.js?v=9"></script>
-<script src="common.js?v=9"></script>
+<script src="supabase.js?v=10"></script>
+<script src="common.js?v=10"></script>
 <script>
 {
 const {esc,SHAPES,NAMES}=Q;
@@ -184,6 +184,7 @@ function end(mine,rank){
   ${r.length>1?`<p style="margin:0;text-align:center;font-weight:800">${tie?"Remis na szczycie!":`Wygrywa ${esc(r[0].name)}!`}</p>`:""}
   ${Q.awards(r)}
   <div class="panel"><h2 class="disp" style="font-size:24px;margin-bottom:6px">Wyniki końcowe</h2>${Q.statsTable(r,S.done,me.id)}</div>
+  ${Q.catStats(r,S.cats,me.id)}
   <p class="mute" style="margin:0;text-align:center">Dzięki za grę!</p>`;
 }
 
