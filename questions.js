@@ -2,53 +2,60 @@
 // c: kategoria, q: pytanie, a: odpowiedzi, f: ciekawostka po odkryciu odpowiedzi.
 // m (opcjonalnie): melodia odtwarzana w przeglądarce. bpm: tempo; notes: "NUTA:długość" (długość w ćwierćnutach, domyślnie 1; R = pauza).
 window.QUIZ = {
-  CATS: { krym: "Kryminologia", logika: "Zagadki logiczne", sred: "Średniowiecze", muz: "Muzyka", pop: "Popkultura", przys: "Przysłowia i powiedzenia" },
+  CATS: { mord: "Mordercy ze świata", mozg: "Dziwactwa mózgu", akt: "Aktorzy XXI wieku", ser: "Seriale", hp: "Harry Potter", gry: "Gry" },
   QUESTIONS: [
-    // ---- Kryminologia ----
-    { c: "krym", q: "Jak nazywa się metoda identyfikacji ludzi po odciskach palców?", a: ["Daktyloskopia", "Daktylografia", "Dendrologia", "Antropometria"], f: "Odciski palców są niepowtarzalne. Różnią się nawet u bliźniąt jednojajowych." },
-    { c: "krym", q: "Którą autorkę kryminałów nazywa się „królową kryminału”?", a: ["Agathę Christie", "Dorothy L. Sayers", "P.D. James", "Patricię Highsmith"], f: "Jej książki sprzedały się w ponad 2 miliardach egzemplarzy." },
-    { c: "krym", q: "Jak nazywano nieuchwytnego mordercę, który grasował w Londynie w 1888 roku?", a: ["Kuba Rozpruwacz", "Zodiak", "Ted Bundy", "Al Capone"], f: "Działał w dzielnicy Whitechapel. Jego tożsamości do dziś nie ustalono." },
-    { c: "krym", q: "Za co ostatecznie skazano gangstera Ala Capone?", a: ["Za uchylanie się od podatków", "Za morderstwo", "Za przemyt alkoholu", "Za napad na bank"], f: "W 1931 roku dostał 11 lat więzienia. Gangstera pokonali księgowi." },
-    { c: "krym", q: "Z jakiego roku pochodzi pierwszy wyrok skazujący oparty na badaniu DNA?", a: ["Z 1988", "Z 1955", "Z 1972", "Z 2001"], f: "Dzięki DNA skazano Colina Pitchforka w Wielkiej Brytanii." },
+    // ---- Mordercy ze świata ----
+    { c: "mord", q: "Który seryjny morderca występował na przyjęciach dla dzieci jako klaun Pogo?", a: ["John Wayne Gacy", "Ted Bundy", "Jeffrey Dahmer", "Charles Manson"], f: "Został stracony w 1994 roku w stanie Illinois." },
+    { c: "mord", q: "Jak nazywano mordercę z Kalifornii, który wysyłał do gazet listy z szyframi?", a: ["Zodiak", "Kuba Rozpruwacz", "BTK", "Syn Sama"], f: "Jeden z jego szyfrów, Z340, amatorzy rozwiązali dopiero w 2020 roku. Jego tożsamość wciąż nie jest znana." },
+    { c: "mord", q: "Która węgierska hrabina uchodzi za najkrwawszą morderczynię w historii?", a: ["Elżbieta Batory", "Lukrecja Borgia", "Katarzyna Medycejska", "Maria Antonina"], f: "Legenda mówi, że kąpała się w krwi dziewcząt, ale historycy uważają to za mit." },
+    { c: "mord", q: "Który brytyjski lekarz rodzinny zabił prawdopodobnie ponad 200 swoich pacjentów?", a: ["Harold Shipman", "Hawley Crippen", "Joseph Bell", "John Snow"], f: "To jeden z najbardziej płodnych seryjnych morderców w historii. Po jego sprawie zmieniono przepisy w brytyjskiej służbie zdrowia." },
+    { c: "mord", q: "Jak nazywano Zdzisława Marchwickiego, skazanego za serię morderstw na Śląsku?", a: ["Wampir z Zagłębia", "Wampir z Krakowa", "Bestia z Bytomia", "Skorpion"], f: "Do dziś trwają spory, czy naprawdę był sprawcą wszystkich tych zbrodni." },
+    { c: "mord", q: "Jak nazywał się przywódca sekty, której członkowie w 1969 roku zamordowali m.in. aktorkę Sharon Tate?", a: ["Charles Manson", "Jim Jones", "David Koresh", "Ted Kaczynski"], f: "Sharon Tate była żoną Romana Polańskiego." },
+    { c: "mord", q: "Który morderca sam bronił się w sądzie i dwa razy uciekł z aresztu?", a: ["Ted Bundy", "John Wayne Gacy", "Harold Shipman", "Jeffrey Dahmer"], f: "Ted Bundy studiował wcześniej prawo. Stracono go w 1989 roku na Florydzie." },
 
-    // ---- Zagadki logiczne ----
-    { c: "logika", q: "Co jest cięższe: kilogram pierza czy kilogram żelaza?", a: ["Ważą tyle samo", "Żelazo", "Pierze", "Zależy od wilgotności"], f: "Kilogram to kilogram. Pierze zajmuje tylko dużo więcej miejsca." },
-    { c: "logika", q: "Tata Marysi ma pięć córek: Lalę, Lelę, Lilę i Lolę. Jak ma na imię piąta córka?", a: ["Marysia", "Lula", "Lyla", "Lela"], f: "Odpowiedź była w pierwszych słowach zagadki." },
-    { c: "logika", q: "Ile miesięcy w roku ma 28 dni?", a: ["Wszystkie", "Jeden", "Dwa", "Zależy od roku"], f: "Każdy miesiąc ma co najmniej 28 dni, nie tylko luty." },
-    { c: "logika", q: "Biegniesz w wyścigu i wyprzedzasz osobę na drugim miejscu. Na którym jesteś miejscu?", a: ["Na drugim", "Na pierwszym", "Na trzecim", "Na ostatnim"], f: "Zająłeś jej miejsce, a pierwszy wciąż jest przed tobą." },
-    { c: "logika", q: "Jaka liczba jest następna: 1, 1, 2, 3, 5, 8, …?", a: ["13", "11", "12", "16"], f: "To ciąg Fibonacciego: każda liczba to suma dwóch poprzednich." },
+    // ---- Dziwactwa ludzkiego mózgu ----
+    { c: "mozg", q: "Jak nazywa się uczucie, że to, co teraz przeżywasz, już kiedyś się wydarzyło?", a: ["Déjà vu", "Jamais vu", "Amnezja", "Synestezja"], f: "Jamais vu to odwrotność: dobrze znana rzecz nagle wydaje się obca." },
+    { c: "mozg", q: "Jak nazywa się zjawisko, gdy ktoś „słyszy kolory” albo widzi litery w stałych barwach?", a: ["Synestezja", "Prozopagnozja", "Afazja", "Apofenia"], f: "Synestezję miało wielu artystów, np. kompozytor Franz Liszt." },
+    { c: "mozg", q: "Jak nazywa się niezdolność do rozpoznawania twarzy, nawet bliskich osób?", a: ["Prozopagnozja", "Dysleksja", "Agorafobia", "Akrofobia"], f: "Ma ją około 2% ludzi, często nawet o tym nie wiedząc." },
+    { c: "mozg", q: "Dlaczego nie da się połaskotać samego siebie?", a: ["Mózg przewiduje własny ruch i wycisza odczucie", "Skóra jest wtedy mniej czuła", "Własne palce są za ciepłe", "To mit, da się bez problemu"], f: "Za to przewidywanie odpowiada głównie móżdżek." },
+    { c: "mozg", q: "Jak nazywa się skłonność do widzenia twarzy w przedmiotach, np. w gniazdku elektrycznym?", a: ["Pareidolia", "Hipochondria", "Klaustrofobia", "Déjà vu"], f: "Mózg tak bardzo szuka twarzy, że widzi je w chmurach, na tostach i w przodach samochodów." },
+    { c: "mozg", q: "Jak nazywa się zjawisko, gdy wchodzisz do pokoju i zapominasz, po co przyszedłeś?", a: ["Efekt drzwi", "Efekt motyla", "Efekt placebo", "Efekt Streisand"], f: "Przejście przez drzwi działa na mózg jak granica, która „zamyka” poprzedni rozdział." },
+    { c: "mozg", q: "Jak nazywa się zjawisko, gdy wielu ludzi tak samo „pamięta” coś, co się nie wydarzyło?", a: ["Efekt Mandeli", "Efekt Dunninga-Krugera", "Efekt halo", "Efekt domina"], f: "Nazwa wzięła się stąd, że wielu ludzi „pamiętało” śmierć Nelsona Mandeli w więzieniu w latach 80." },
 
-    // ---- Średniowiecze ----
-    { c: "sred", q: "W którym roku odbyła się bitwa pod Grunwaldem?", a: ["W 1410", "W 1466", "W 1385", "W 1525"], f: "Wojska polsko-litewskie pokonały Krzyżaków 15 lipca 1410 roku." },
-    { c: "sred", q: "Kto był pierwszym koronowanym królem Polski?", a: ["Bolesław Chrobry", "Mieszko I", "Kazimierz Wielki", "Władysław Łokietek"], f: "Koronował się w 1025 roku, krótko przed śmiercią." },
-    { c: "sred", q: "Jak nazywano epidemię, która w XIV wieku zabiła około jednej trzeciej mieszkańców Europy?", a: ["Czarna śmierć", "Hiszpanka", "Cholera", "Ospa"], f: "To była dżuma, roznoszona przez pchły szczurów." },
-    { c: "sred", q: "Który król „zastał Polskę drewnianą, a zostawił murowaną”?", a: ["Kazimierz Wielki", "Bolesław Chrobry", "Władysław Jagiełło", "Zygmunt Stary"], f: "Założył też w 1364 roku Akademię Krakowską, dziś Uniwersytet Jagielloński." },
-    { c: "sred", q: "Kto około 1450 roku wynalazł w Europie druk ruchomą czcionką?", a: ["Jan Gutenberg", "Leonardo da Vinci", "Galileusz", "Mikołaj Kopernik"], f: "Jego najsłynniejsze dzieło to Biblia Gutenberga." },
+    // ---- Aktorzy XXI wieku ----
+    { c: "akt", q: "Który aktor po latach czekania dostał w końcu Oscara za „Zjawę”?", a: ["Leonardo DiCaprio", "Brad Pitt", "Tom Cruise", "Johnny Depp"], f: "Wcześniej był nominowany za aktorstwo cztery razy i ani razu nie wygrał." },
+    { c: "akt", q: "Kto zagrał Iron Mana w filmach Marvela?", a: ["Robert Downey Jr.", "Chris Evans", "Chris Hemsworth", "Mark Ruffalo"], f: "Grał tę postać od 2008 do 2019 roku." },
+    { c: "akt", q: "Kto zagrał główną rolę w „Oppenheimerze” Christophera Nolana?", a: ["Cillian Murphy", "Matt Damon", "Tom Hardy", "Robert Pattinson"], f: "Dostał za tę rolę Oscara w 2024 roku." },
+    { c: "akt", q: "Która aktorka zagrała Katniss Everdeen w „Igrzyskach śmierci”?", a: ["Jennifer Lawrence", "Emma Stone", "Emma Watson", "Kristen Stewart"], f: "Oscara zdobyła w 2013 roku za film „Poradnik pozytywnego myślenia”." },
+    { c: "akt", q: "Który aktor gra Johna Wicka?", a: ["Keanu Reeves", "Jason Statham", "Liam Neeson", "Tom Hardy"], f: "W pierwszej części Wick mści się za zabitego psa." },
+    { c: "akt", q: "Kto zagrał tytułową rolę w filmie „Joker” z 2019 roku?", a: ["Joaquin Phoenix", "Jared Leto", "Heath Ledger", "Jake Gyllenhaal"], f: "Schudł do tej roli ponad 20 kilogramów i dostał za nią Oscara." },
+    { c: "akt", q: "Która aktorka zagrała Barbie w filmie z 2023 roku?", a: ["Margot Robbie", "Anya Taylor-Joy", "Scarlett Johansson", "Florence Pugh"], f: "„Barbie” była najbardziej kasowym filmem 2023 roku." },
 
-    // ---- Muzyka (z melodiami) ----
-    { c: "muz", q: "Posłuchaj melodii. Kto ją skomponował?", a: ["Ludwig van Beethoven", "Wolfgang Amadeusz Mozart", "Fryderyk Chopin", "Jan Sebastian Bach"], f: "To „Oda do radości” z IX Symfonii, dziś hymn Unii Europejskiej.",
-      m: { bpm: 112, notes: "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:0.5 D4:2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:0.5 C4:2" } },
-    { c: "muz", q: "Posłuchaj melodii. Jak nazywa się ten utwór?", a: ["„Dla Elizy”", "„Sonata księżycowa”", "„Marsz turecki”", "„Cztery pory roku”"], f: "Beethoven napisał go około 1810 roku, a odnaleziono go dopiero po jego śmierci.",
-      m: { bpm: 72, notes: "E5:.25 D#5:.25 E5:.25 D#5:.25 E5:.25 B4:.25 D5:.25 C5:.25 A4:.75 C4:.25 E4:.25 A4:.25 B4:.75 E4:.25 G#4:.25 B4:.25 C5:.75 E4:.25 E5:.25 D#5:.25 E5:.25 D#5:.25 E5:.25 B4:.25 D5:.25 C5:.25 A4:1.5" } },
-    { c: "muz", q: "Posłuchaj melodii. Kto ją skomponował?", a: ["Wolfgang Amadeusz Mozart", "Ludwig van Beethoven", "Antonio Vivaldi", "Johann Strauss"], f: "To „Eine kleine Nachtmusik”, czyli „Mała serenada nocna” z 1787 roku.",
-      m: { bpm: 132, notes: "G4 R:.5 D4:.5 G4 R:.5 D4:.5 G4:.5 D4:.5 G4:.5 B4:.5 D5:2 C5 R:.5 A4:.5 C5 R:.5 A4:.5 C5:.5 A4:.5 F#4:.5 A4:.5 D4:2" } },
-    { c: "muz", q: "Posłuchaj melodii. Jak nazywa się ten utwór?", a: ["„Marsz turecki”", "„Dla Elizy”", "„Lot trzmiela”", "„Marsz weselny”"], f: "To finał Sonaty fortepianowej A-dur Mozarta.",
-      m: { bpm: 116, notes: "B4:.25 A4:.25 G#4:.25 A4:.25 C5 D5:.25 C5:.25 B4:.25 C5:.25 E5 F5:.25 E5:.25 D#5:.25 E5:.25 B5:.25 A5:.25 G#5:.25 A5:.25 B5:.25 A5:.25 G#5:.25 A5:.25 C6:2" } },
-    { c: "muz", q: "Posłuchaj melodii. Z jakiego cyklu pochodzi?", a: ["„Cztery pory roku” Vivaldiego", "„Dziadek do orzechów” Czajkowskiego", "„Peer Gynt” Griega", "„Karnawał zwierząt” Saint-Saënsa"], f: "To początek „Wiosny”, pierwszego z czterech koncertów skrzypcowych Vivaldiego.",
-      m: { bpm: 100, notes: "E5 G#5 G#5 G#5 F#5:.5 E5:.5 B5:3 B5:.5 A5:.5 G#5 G#5 G#5 F#5:.5 E5:.5 B5:3" } },
+    // ---- Seriale ----
+    { c: "ser", q: "Jak nazywa się nauczyciel chemii, który w „Breaking Bad” zaczyna produkować narkotyki?", a: ["Walter White", "Jesse Pinkman", "Saul Goodman", "Hank Schrader"], f: "W przestępczym świecie posługiwał się pseudonimem Heisenberg." },
+    { c: "ser", q: "Jak nazywa się kawiarnia, w której przesiadują bohaterowie „Przyjaciół”?", a: ["Central Perk", "MacLaren's", "Luke's Diner", "Monk's Café"], f: "Serial trwał 10 sezonów, od 1994 do 2004 roku." },
+    { c: "ser", q: "Jak nazywa się kontynent, na którym toczy się większość akcji „Gry o tron”?", a: ["Westeros", "Essos", "Śródziemie", "Narnia"], f: "Serial powstał na podstawie książek George'a R.R. Martina." },
+    { c: "ser", q: "W jakim miasteczku dzieje się akcja „Stranger Things”?", a: ["Hawkins", "Riverdale", "Springfield", "Derry"], f: "To fikcyjne miasteczko w stanie Indiana." },
+    { c: "ser", q: "Jakiego koloru dresy noszą gracze w „Squid Game”?", a: ["Zielone", "Czerwone", "Niebieskie", "Żółte"], f: "Strażnicy noszą różowe kombinezony. To jeden z najchętniej oglądanych seriali w historii Netflixa." },
+    { c: "ser", q: "Jak ma na imię doktor House z serialu „Dr House”?", a: ["Gregory", "George", "Gerald", "Graham"], f: "Postać wzorowano na Sherlocku Holmesie: House brzmi podobnie do Holmes." },
+    { c: "ser", q: "W jakiej firmie pracują bohaterowie amerykańskiego „The Office”?", a: ["Dunder Mifflin", "Wernham Hogg", "Initech", "Sterling Cooper"], f: "Firma sprzedaje papier, a oddział z serialu mieści się w Scranton w Pensylwanii." },
 
-    // ---- Popkultura ----
-    { c: "pop", q: "Jak nazywa się wieś, w której toczy się akcja serialu „Ranczo”?", a: ["Wilkowyje", "Pcim", "Kozia Wólka", "Lipce"], f: "Serial kręcono w prawdziwej wsi Jeruzal na Mazowszu." },
-    { c: "pop", q: "Kto zagrał Jokera w filmie „Mroczny Rycerz” z 2008 roku?", a: ["Heath Ledger", "Joaquin Phoenix", "Jared Leto", "Jack Nicholson"], f: "Za tę rolę dostał pośmiertnie Oscara." },
-    { c: "pop", q: "Która gra mobilna z 2016 roku wyciągnęła ludzi na ulice na polowanie na stworki?", a: ["Pokémon GO", "Angry Birds", "Candy Crush", "Clash of Clans"], f: "W pierwszych tygodniach grały w nią dziesiątki milionów ludzi na całym świecie." },
-    { c: "pop", q: "Jak nazywa się dziewczynka z nadprzyrodzonymi mocami ze „Stranger Things”?", a: ["Jedenastka", "Max", "Nancy", "Robin"], f: "W oryginale nazywa się Eleven, a jej ulubione jedzenie to gofry." },
-    { c: "pop", q: "W jakim mieście mieszkają Kiepscy ze „Świata według Kiepskich”?", a: ["We Wrocławiu", "W Łodzi", "W Warszawie", "W Krakowie"], f: "Kamienica przy fikcyjnej ulicy Ćwiartki 3/4 stoi naprawdę we Wrocławiu." },
+    // ---- Harry Potter (filmy) ----
+    { c: "hp", q: "Z którego peronu odjeżdża Ekspres Hogwart?", a: ["9 i ¾", "7 i ½", "10 i ¼", "13"], f: "Na dworcu King's Cross w Londynie jest dziś tabliczka i wózek „wjeżdżający” w ścianę." },
+    { c: "hp", q: "Kto zagrał Severusa Snape'a?", a: ["Alan Rickman", "Gary Oldman", "Ralph Fiennes", "Kenneth Branagh"], f: "Gary Oldman zagrał Syriusza Blacka, Ralph Fiennes Voldemorta, a Kenneth Branagh Lockharta." },
+    { c: "hp", q: "Jak nazywa się sowa Harry'ego?", a: ["Hedwiga", "Errol", "Świstoświnka", "Fawkes"], f: "Errol to sowa Weasleyów, a Fawkes to feniks Dumbledore'a." },
+    { c: "hp", q: "Jaką postać przybiera patronus Harry'ego?", a: ["Jelenia", "Łani", "Wydry", "Feniksa"], f: "Jeleń to też postać, w którą zmieniał się jego ojciec, James." },
+    { c: "hp", q: "Które zaklęcie służy do rozbrojenia przeciwnika?", a: ["Expelliarmus", "Avada Kedavra", "Wingardium Leviosa", "Lumos"], f: "Tym zaklęciem Harry pokonał Voldemorta w ostatnim pojedynku." },
+    { c: "hp", q: "Jak nazywa się sport czarodziejów rozgrywany na miotłach?", a: ["Quidditch", "Gargulki", "Eksplodujący dureń", "Czarodziejskie szachy"], f: "Złapanie złotego znicza daje 150 punktów i kończy mecz." },
+    { c: "hp", q: "Czym Harry zniszczył dziennik Toma Riddle'a w „Komnacie tajemnic”?", a: ["Kłem bazyliszka", "Mieczem Gryffindora", "Różdżką Dumbledore'a", "Zaklęciem Expelliarmus"], f: "Dopiero później okazało się, że ten dziennik był horkruksem." },
 
-    // ---- Przysłowia i powiedzenia ----
-    { c: "przys", q: "Dokończ przysłowie: „Gdzie kucharek sześć…”", a: ["…tam nie ma co jeść", "…tam obiad gotowy", "…tam bigos najlepszy", "…tam kłótni nie ma końca"], f: "Gdy za dużo osób się rządzi, nic z tego nie wychodzi." },
-    { c: "przys", q: "Dokończ przysłowie: „Kto pod kim dołki kopie…”", a: ["…ten sam w nie wpada", "…ten łopatę złamie", "…ten zmęczy się pierwszy", "…ten znajdzie skarb"], f: "Kto szkodzi innym, często sam na tym traci." },
-    { c: "przys", q: "Dokończ przysłowie: „Nie chwal dnia…”", a: ["…przed zachodem słońca", "…przed śniadaniem", "…bez kawy", "…w poniedziałek"], f: "Nie ciesz się zawczasu, bo wszystko jeszcze może się zmienić." },
-    { c: "przys", q: "Co znaczy powiedzenie „wziąć nogi za pas”?", a: ["Uciec", "Zatańczyć", "Zdrzemnąć się", "Zabrać się do pracy"], f: "Dawniej przy szybkim biegu podkasywano długie poły ubrania za pas." },
-    { c: "przys", q: "Dokończ przysłowie: „Co nagle…”", a: ["…to po diable", "…to na pewno", "…to dwa razy", "…to bez sensu"], f: "Pośpiech jest złym doradcą." }
+    // ---- Gry ----
+    { c: "gry", q: "Jak nazywa się główny bohater gier „Wiedźmin”?", a: ["Geralt z Rivii", "Vesemir", "Eskel", "Lambert"], f: "Postać wymyślił Andrzej Sapkowski. Pierwsze opowiadanie o Geralcie ukazało się w 1986 roku." },
+    { c: "gry", q: "Która gra jest najlepiej sprzedającą się grą wideo wszech czasów?", a: ["Minecraft", "GTA V", "Super Mario Bros.", "Pac-Man"], f: "Sprzedała się w ponad 300 milionach egzemplarzy." },
+    { c: "gry", q: "Jak ma na imię księżniczka, którą zwykle ratuje Mario?", a: ["Peach", "Zelda", "Daisy", "Rosalina"], f: "Zelda to księżniczka z innej serii Nintendo." },
+    { c: "gry", q: "W jakim fikcyjnym mieście toczy się akcja GTA V?", a: ["Los Santos", "Vice City", "Liberty City", "San Fierro"], f: "Los Santos jest wzorowane na Los Angeles." },
+    { c: "gry", q: "Która polska gra pokazuje cywilów próbujących przetrwać w oblężonym mieście?", a: ["This War of Mine", "Frostpunk", "Dying Light", "Cyberpunk 2077"], f: "Studio 11 bit studios inspirowało się oblężeniem Sarajewa." },
+    { c: "gry", q: "Jak nazywa się zielony, wybuchający potwór z Minecrafta?", a: ["Creeper", "Enderman", "Ghast", "Zombie"], f: "Powstał przez pomyłkę przy modelowaniu świni." },
+    { c: "gry", q: "Jak nazywa się szybki niebieski jeż z gier Segi?", a: ["Sonic", "Shadow", "Tails", "Knuckles"], f: "Jego przyjaciel Tails to lis z dwoma ogonami." }
   ]
 };
