@@ -26,7 +26,7 @@ h1,h2,h3,.disp{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;letter
 .ans.dim{opacity:.28}
 .ans.right{outline:5px solid #fff;outline-offset:3px}
 .cat{display:inline-block;padding:4px 14px;border-radius:99px;font-weight:800;font-size:15px;background:var(--red);color:#fff}
-.cat.cialo{background:#c2185b}.cat.mit{background:#1f6fc5}.cat.polmord{background:#37474f}.cat.elek{background:#1f7a8c}.cat.lotr{background:#8d5a2b}.cat.instr{background:#6c4ab6}
+.cat.fakty{background:#c2185b}.cat.pierw{background:#8d5a2b}.cat.zwycz{background:#2e7d32}.cat.tech{background:#1f6fc5}.cat.rozr{background:#c77800}.cat.hero{background:#6c4ab6}
 .panel{background:var(--deep);border-radius:18px;padding:22px}
 .fact{padding:14px 18px;border-radius:14px;background:#fff6dc;color:var(--cardink);border:2px solid var(--gold)}
 .fact strong{color:#8a6100}
@@ -74,3 +74,4 @@ table.stats tr.me td{background:color-mix(in srgb,var(--gold) 18%,transparent)}
 .crow .co{color:var(--mute);font-weight:700;font-size:14px}
 .crow b{font:800 19px/1 "Baloo 2",sans-serif;color:var(--gold);text-align:right}
 .crow.me{background:color-mix(in srgb,var(--gold) 18%,transparent);border-radius:8px}
+.crow .cn.mute{grid-column:2/-1;font-weight:700}
