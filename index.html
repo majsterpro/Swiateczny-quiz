@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 <style>
 body{display:flex;flex-direction:column;min-height:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);transition:background .3s}
 body.good{background:#1f7a46}
@@ -49,8 +49,8 @@ input{min-height:56px;padding:12px 16px;border:2px solid #d9cfbd;border-radius:1
 <div class="conn" id="conn" role="status">Brak połączenia, ponawiam…</div>
 <div class="top" id="top" hidden><span class="nm" id="tname"></span><span class="sc" id="tscore">0</span></div>
 <main id="app"><div class="center"><p class="mute">Ładowanie…</p></div></main>
-<script src="supabase.js"></script>
-<script src="common.js"></script>
+<script src="supabase.js?v=6"></script>
+<script src="common.js?v=6"></script>
 <script>
 {
 const {esc,SHAPES,NAMES}=Q;
@@ -64,7 +64,7 @@ if(room.length===4)enter(room);else codeScreen();
 
 function codeScreen(msg){
   top.hidden=true;
-  app.innerHTML=`<div class="center"><h1>Świąteczny quiz</h1><p class="mute" style="margin:0">Wpisz 4-literowy kod z ekranu prowadzącego.</p>
+  app.innerHTML=`<div class="center"><h1>Świąteczny quiz</h1><p class="mute" style="margin:0">Wpisz 4-literowy kod z ekranu prowadzącego.</p><span class="ver">${esc(Q.VERSION)}</span>
   <form id="cf"><input id="code" maxlength="4" placeholder="KOD" aria-label="Kod gry" autocomplete="off" autocapitalize="characters" required><button class="btn" type="submit">Dalej</button><p class="err" role="alert">${esc(msg||"")}</p></form>
   <a class="hostlink" href="host.html${Q.local?"?local=1":""}">Chcę poprowadzić grę na tym telefonie</a></div>`;
   document.getElementById("cf").onsubmit=e=>{e.preventDefault();const c=document.getElementById("code").value.toUpperCase().replace(/[^A-Z]/g,"");if(c.length===4){history.replaceState(null,"",`?room=${c}${Q.local?"&local=1":""}`);enter(c)}};
@@ -122,7 +122,7 @@ function joinScreen(){
   const k="join|"+(pendingJoin?1:0)+"|"+err;
   if(lastKey===k)return;lastKey=k;
   const busy=!!pendingJoin;
-  app.innerHTML=`<div class="center"><h1>Świąteczny quiz</h1><p class="mute" style="margin:0">Gra <strong>${esc(room)}</strong>. Wpisz imię, które zobaczą wszyscy.</p>
+  app.innerHTML=`<div class="center"><h1>Świąteczny quiz</h1><p class="mute" style="margin:0">Gra <strong>${esc(room)}</strong>. Wpisz imię, które zobaczą wszyscy.</p><span class="ver">${esc(Q.VERSION)}</span>
   <form id="jf"><input id="nick" maxlength="20" placeholder="Twoje imię" aria-label="Twoje imię" autocomplete="nickname" autocapitalize="words" required ${busy?"disabled":""}><button class="btn" type="submit" ${busy?"disabled":""}>${busy?"Dołączanie…":"Dołącz"}</button><p class="err" role="alert">${esc(err)}</p></form></div>`;
   const nick=document.getElementById("nick");nick.value=me.name||Q.store.get("quizName")||"";
   document.getElementById("jf").onsubmit=e=>{
@@ -134,7 +134,7 @@ function joinScreen(){
 
 function wait(){
   app.innerHTML=`<div class="center"><h1 class="pop">Jesteś w grze!</h1><p style="margin:0;font-size:18px">Gra zaraz się zacznie. Graczy: ${S.players.length}</p><div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
-  <button class="link" id="rename">Zmień imię</button></div>`;
+  <span class="ver">${esc(Q.VERSION)}</span><button class="link" id="rename">Zmień imię</button></div>`;
   document.getElementById("rename").onclick=()=>{renaming=true;lastKey="";render()};
 }
 

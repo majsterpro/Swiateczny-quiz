@@ -58,3 +58,4 @@ table.stats tr.me td{background:color-mix(in srgb,var(--gold) 18%,transparent)}
 .award small{color:#5b5243;font-size:14px}
 @media(max-width:600px){table.stats th,table.stats td{padding:8px 5px;font-size:14px}}
 .stats-note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.ver{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--gold);color:#3a2a00;font-weight:800;font-size:14px}

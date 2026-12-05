@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 <style>
 body{display:flex;flex-direction:column;min-height:100%;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .sky{position:relative;flex:none;height:clamp(100px,13vw,160px);padding-top:env(safe-area-inset-top);background:linear-gradient(#051d15,#0d3b2c);overflow:hidden}
@@ -98,10 +98,10 @@ legend{font-weight:800;margin-bottom:8px}
 </header>
 <main id="app"><p class="mute">Przygotowuję pokój…</p></main>
 <div class="conn" id="conn" role="status">Brak połączenia z internetem. Ponawiam…</div>
-<script src="supabase.js"></script>
-<script src="qrcode.js"></script>
-<script src="questions.js"></script>
-<script src="common.js"></script>
+<script src="supabase.js?v=6"></script>
+<script src="qrcode.js?v=6"></script>
+<script src="questions.js?v=6"></script>
+<script src="common.js?v=6"></script>
 <script>
 {
 const {esc,SHAPES}=Q,{CATS,QUESTIONS}=window.QUIZ;
@@ -232,7 +232,7 @@ function lobby(){
   app.innerHTML=`<div class="lobby">
   <section class="join"><div><h2>Kod gry</h2><div class="code">${esc(G.code)}</div>
   <div class="alt">Zeskanuj kod QR albo otwórz link:<br><strong>${esc(url)}</strong></div>
-  <button class="ghost copy" data-act="copy">Kopiuj link</button></div>
+  <button class="ghost copy" data-act="copy">Kopiuj link</button><div style="margin-top:12px"><span class="ver">${esc(Q.VERSION)}</span></div></div>
   <div class="qr" aria-label="Kod QR z linkiem do gry">${qrSvg(url)}</div></section>
   <section class="panel"><h2 class="disp" style="font-size:28px">Gracze <span class="mute">(${players.length})</span></h2>
   <div class="plist">${players.map(p=>`<span class="pchip pop${p.id===G.me?" me":""}${isActive(p.id)?"":" off"}">${esc(p.name)}<button data-kick="${esc(p.id)}" aria-label="Usuń gracza ${esc(p.name)}" title="Usuń">×</button></span>`).join("")||'<div class="empty">Czekamy na pierwszych graczy…</div>'}</div>
