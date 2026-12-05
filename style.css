@@ -1,0 +1,43 @@
+/* VOICE party game on a big screen and on phones, warm and festive
+   IDEA a winter-night cinema: the TV is the screen, phones are the ticket stubs
+   PICTURE question card with four coloured ornament answers; snowy pine band on top of the host screen
+   COLOUR pine green ground, cranberry, ice blue, gold, holly green; snow white cards
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT host: question across the top, answers in a 2x2 grid, side rail for timer and answered count; phone: four big buttons filling the screen */
+:root{color-scheme:dark;--bg:#0d3b2c;--deep:#082a1f;--line:#1c5843;--ink:#f7f4ee;--mute:#b9d3c6;--card:#fbf7ef;--cardink:#1b2a24;--red:#d7263d;--red2:#a8182c;--gold:#f4c54a;--c0:#d7263d;--c1:#1f6fc5;--c2:#e5a500;--c3:#23935a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3,.disp{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.05;margin:0}
+.btn{min-height:52px;padding:10px 26px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:800;font-size:18px;box-shadow:0 4px 0 var(--red2)}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--red2)}
+.btn:disabled{opacity:.45}
+.ghost{min-height:44px;padding:8px 16px;border:2px solid currentColor;border-radius:12px;background:none;color:inherit;font-weight:700}
+.mute{color:var(--mute)}
+.c0{--c:var(--c0)}.c1{--c:var(--c1)}.c2{--c:var(--c2)}.c3{--c:var(--c3)}
+.shape{width:1em;height:1em;flex:none;fill:currentColor}
+.ans{display:flex;align-items:center;gap:14px;background:var(--c);color:#fff;border:0;border-radius:16px;text-align:left;font-weight:800;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.c2.ans{color:#2a1d00}
+.ans.dim{opacity:.28}
+.ans.right{outline:5px solid #fff;outline-offset:3px}
+.cat{display:inline-block;padding:4px 14px;border-radius:99px;font-weight:800;font-size:15px;background:var(--red);color:#fff}
+.cat.muz{background:#6c4ab6}.cat.trad{background:#1f7a8c}.cat.cie{background:#c77800}
+.panel{background:var(--deep);border-radius:18px;padding:22px}
+.fact{padding:14px 18px;border-radius:14px;background:#fff6dc;color:var(--cardink);border:2px solid var(--gold)}
+.fact strong{color:#8a6100}
+.row{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .pl{font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--mute)}
+.row .nm{font-weight:800;overflow-wrap:anywhere}
+.row .gn{color:#8fe0b0;font-weight:800;white-space:nowrap}
+.row .pt{font:800 26px/1 "Baloo 2",sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.flake{animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(260px)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.pop{animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@media(prefers-reduced-motion:reduce){.flake,.pop{animation:none}}

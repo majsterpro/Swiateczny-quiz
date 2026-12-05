@@ -1,0 +1,54 @@
+// Wspólny kod ekranu prowadzącego i telefonów graczy.
+// Łączność na żywo: Supabase Realtime (kanał broadcast, bez bazy danych).
+// Tryb testowy bez internetu: dopisz do adresu ?local=1 (działa między kartami jednej przeglądarki).
+window.Q = {
+  SUPABASE_URL: "https://btkqywzhcdpimbsvrwfd.supabase.co",
+  SUPABASE_KEY: "sb_publishable_malGfzTjMgNQ2MGKzQh7EQ_qikTTY_r",
+
+  esc: s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])),
+  // gwiazdka, bombka, choinka, prezent
+  SHAPES: [
+    '<svg class="shape" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14 1.7 9l7.2-.9z"/></svg>',
+    '<svg class="shape" viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="1.5" width="4" height="4" rx="1"/><circle cx="12" cy="14" r="8.5"/></svg>',
+    '<svg class="shape" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l6 8h-3l5 7H4l5-7H6z"/><rect x="10" y="16.5" width="4" height="5"/></svg>',
+    '<svg class="shape" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v4H3zM4.5 13h15v9h-15z"/><path d="M12 9c-2-5-7-5-6-2s6 2 6 2c0 0 5 1 6-2s-4-3-6 2z" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+  ],
+  NAMES: ["Gwiazdka", "Bombka", "Choinka", "Prezent"],
+  EVENTS: ["state", "join", "joinerr", "answer", "hello"],
+  local: new URLSearchParams(location.search).has("local"),
+
+  rid(n) { const a = new Uint32Array(n); crypto.getRandomValues(a); return [...a].map(x => "abcdefghijkmnpqrstuvwxyz23456789"[x % 32]).join(""); },
+  roomCode() { const a = new Uint32Array(4); crypto.getRandomValues(a); return [...a].map(x => "ABCDEFGHJKLMNPRSTUVWXYZ"[x % 23]).join(""); },
+
+  // Połącz z pokojem. onMsg(event, payload); onStatus(true|false). Zwraca {send(event, payload)}.
+  connect(room, onMsg, onStatus) {
+    if (this.local) {
+      const bc = new BroadcastChannel("xmasquiz-" + room);
+      bc.onmessage = e => onMsg(e.data.event, e.data.payload);
+      setTimeout(() => onStatus(true), 50);
+      return { send: (event, payload) => bc.postMessage({ event, payload }) };
+    }
+    if (!window.supabase) { setTimeout(() => onStatus(false), 0); return { send() {} }; }
+    const sb = window.supabase.createClient(this.SUPABASE_URL, this.SUPABASE_KEY, { realtime: { params: { eventsPerSecond: 20 } } });
+    const ch = sb.channel("xmasquiz-" + room, { config: { broadcast: { self: false, ack: false } } });
+    for (const ev of this.EVENTS) ch.on("broadcast", { event: ev }, m => onMsg(ev, m.payload));
+    let ok = false;
+    ch.subscribe(st => { ok = st === "SUBSCRIBED"; onStatus(ok); });
+    return { send: (event, payload) => { if (ok) ch.send({ type: "broadcast", event, payload }).catch(() => {}); } };
+  },
+
+  // ekran nie gaśnie w trakcie gry (tam, gdzie przeglądarka pozwala)
+  async keepAwake() {
+    try { if (navigator.wakeLock && !this._wl) { this._wl = await navigator.wakeLock.request("screen"); this._wl.addEventListener("release", () => { this._wl = null; }); } } catch (e) {}
+  },
+
+  deadline: 0,
+  setRemaining(ms) { this.deadline = performance.now() + ms; },
+  left() { return Math.max(0, this.deadline - performance.now()); },
+  store: {
+    // w trybie testowym każda karta to osobny „telefon”, więc pamięć jest per karta
+    get(k) { try { return JSON.parse((Q.local ? sessionStorage : localStorage).getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { (Q.local ? sessionStorage : localStorage).setItem(k, JSON.stringify(v)); } catch (e) {} }
+  }
+};
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Q._wlWanted) Q.keepAwake(); });
