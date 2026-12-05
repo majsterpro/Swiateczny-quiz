@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <style>
 body{display:flex;flex-direction:column;min-height:100%;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .sky{position:relative;flex:none;height:clamp(100px,13vw,160px);padding-top:env(safe-area-inset-top);background:linear-gradient(#051d15,#0d3b2c);overflow:hidden}
@@ -98,10 +98,10 @@ legend{font-weight:800;margin-bottom:8px}
 </header>
 <main id="app"><p class="mute">Przygotowuję pokój…</p></main>
 <div class="conn" id="conn" role="status">Brak połączenia z internetem. Ponawiam…</div>
-<script src="supabase.js?v=6"></script>
-<script src="qrcode.js?v=6"></script>
-<script src="questions.js?v=6"></script>
-<script src="common.js?v=6"></script>
+<script src="supabase.js?v=7"></script>
+<script src="qrcode.js?v=7"></script>
+<script src="questions.js?v=7"></script>
+<script src="common.js?v=7"></script>
 <script>
 {
 const {esc,SHAPES}=Q,{CATS,QUESTIONS}=window.QUIZ;
@@ -228,7 +228,7 @@ function lobby(){
   if(key===lobbyKey&&app.querySelector(".lobby"))return;lobbyKey=key;
   const focused=document.activeElement&&document.activeElement.id==="myname";
   const url=joinUrl();
-  const counts=[[10,"10"],[15,"15"],[20,"20"],[0,`Wszystkie (${pool})`]],times=[10,15,20,30];
+  const counts=[[10,"10"],[15,"15"],[20,"20"],[30,"30"],[0,`Wszystkie (${pool})`]],times=[10,15,20,30];
   app.innerHTML=`<div class="lobby">
   <section class="join"><div><h2>Kod gry</h2><div class="code">${esc(G.code)}</div>
   <div class="alt">Zeskanuj kod QR albo otwórz link:<br><strong>${esc(url)}</strong></div>

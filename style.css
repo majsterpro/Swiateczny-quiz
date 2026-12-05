@@ -26,7 +26,7 @@ h1,h2,h3,.disp{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;letter
 .ans.dim{opacity:.28}
 .ans.right{outline:5px solid #fff;outline-offset:3px}
 .cat{display:inline-block;padding:4px 14px;border-radius:99px;font-weight:800;font-size:15px;background:var(--red);color:#fff}
-.cat.geo{background:#1f7a8c}.cat.pop{background:#6c4ab6}.cat.imp{background:#c77800}
+.cat.bajki{background:#c2185b}.cat.mat{background:#1f6fc5}.cat.fiz{background:#6c4ab6}.cat.swiat{background:#1f7a8c}.cat.staro{background:#8d5a2b}.cat.kuch{background:#c77800}
 .panel{background:var(--deep);border-radius:18px;padding:22px}
 .fact{padding:14px 18px;border-radius:14px;background:#fff6dc;color:var(--cardink);border:2px solid var(--gold)}
 .fact strong{color:#8a6100}

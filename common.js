@@ -2,7 +2,7 @@
 // Łączność na żywo: Supabase Realtime (kanał broadcast, bez bazy danych).
 // Tryb testowy bez internetu: dopisz do adresu ?local=1 (działa między kartami jednej przeglądarki).
 window.Q = {
-  VERSION: "Nowa wersja 6 · 30 nowych pytań",
+  VERSION: "Nowa wersja 7 · 60 pytań w 6 kategoriach",
   SUPABASE_URL: "https://btkqywzhcdpimbsvrwfd.supabase.co",
   SUPABASE_KEY: "sb_publishable_malGfzTjMgNQ2MGKzQh7EQ_qikTTY_r",
 
