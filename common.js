@@ -42,6 +42,27 @@ window.Q = {
     try { if (navigator.wakeLock && !this._wl) { this._wl = await navigator.wakeLock.request("screen"); this._wl.addEventListener("release", () => { this._wl = null; }); } } catch (e) {}
   },
 
+
+  // ---- statystyki: ranking i wyniki końcowe (ekran prowadzącego i telefony) ----
+  sec(ms) { return (ms / 1000).toFixed(1).replace(".", ",") + " s"; },
+  rk(list, p) { return 1 + list.filter(x => x.score > p.score).length; },
+  rankRows(list, done, meId) {
+    return list.map(p => `<div class="row${p.id === meId ? " me" : ""}"><span class="pl">${this.rk(list, p)}.</span><span class="nm">${this.esc(p.name)}${p.id === meId ? " (Ty)" : ""}<small class="ok">${p.ok || 0}/${done} dobrze</small></span><span class="gn">${p.last && p.last.gain ? "+" + p.last.gain : ""}</span><span class="pt">${p.score}</span></div>`).join("");
+  },
+  statsTable(list, done, meId) {
+    return `<div class="scroll"><table class="stats"><thead><tr><th>#</th><th>Gracz</th><th>Dobrze</th><th title="Najdłuższa seria dobrych odpowiedzi">Seria</th><th title="Średni czas dobrej odpowiedzi">Czas</th><th>Pkt</th></tr></thead><tbody>${list.map(p => `<tr${p.id === meId ? ' class="me"' : ""}><td>${this.rk(list, p)}.</td><td class="nmc">${this.esc(p.name)}</td><td>${p.ok || 0}/${done}</td><td>${p.best || 0}</td><td>${p.avg ? this.sec(p.avg) : "–"}</td><td><b>${p.score}</b></td></tr>`).join("")}</tbody></table></div><p class="stats-note">Seria: najwięcej dobrych odpowiedzi z rzędu. Czas: średni czas dobrej odpowiedzi.</p>`;
+  },
+  awards(list) {
+    const out = [], names = arr => arr.map(p => this.esc(p.name)).join(", ");
+    const fast = list.filter(p => p.ok > 0 && p.avg);
+    if (fast.length) { const m = Math.min(...fast.map(p => p.avg)); out.push(["Najszybsze palce", names(fast.filter(p => p.avg === m)), `średnio ${this.sec(m)} na dobrą odpowiedź`]); }
+    const mo = Math.max(0, ...list.map(p => p.ok || 0));
+    if (mo > 0) out.push(["Najwięcej trafień", names(list.filter(p => (p.ok || 0) === mo)), `${mo} dobrych odpowiedzi`]);
+    const mb = Math.max(0, ...list.map(p => p.best || 0));
+    if (mb >= 2) out.push(["Najdłuższa seria", names(list.filter(p => (p.best || 0) === mb)), `${mb} dobrych z rzędu`]);
+    return out.length ? `<div class="awards">${out.map(([t, n, d]) => `<div class="award pop"><span>${t}</span><b>${n}</b><small>${d}</small></div>`).join("")}</div>` : "";
+  },
+
   deadline: 0,
   setRemaining(ms) { this.deadline = performance.now() + ms; },
   left() { return Math.max(0, this.deadline - performance.now()); },

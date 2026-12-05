@@ -113,7 +113,8 @@ function render(){
   document.body.className="";
   if(S.phase==="lobby")return wait();
   if(S.phase==="question")return (mine.answered||pending)?sent():question();
-  if(S.phase==="reveal"||S.phase==="board")return result(mine,rank);
+  if(S.phase==="reveal")return result(mine,rank);
+  if(S.phase==="board")return board(mine,rank);
   if(S.phase==="end")return end(mine,rank);
 }
 
@@ -162,10 +163,23 @@ function result(mine,rank){
   ${S.q&&S.q.fact?`<p class="mute" style="margin:0">${esc(S.q.fact)}</p>`:`<p class="mute" style="margin:0">Za chwilę następne pytanie.</p>`}</div>`;
 }
 
+function board(mine,rank){
+  const last=S.i+1>=S.total;
+  app.innerHTML=`<h1 class="disp" style="font-size:32px">Ranking po ${S.done} z ${S.total}</h1>
+  <p style="margin:0;font-weight:700">Jesteś na <strong>${rank}. miejscu</strong> · ${mine.score} pkt · ${mine.ok||0}/${S.done} dobrze</p>
+  <div class="panel">${Q.rankRows(S.players,S.done,me.id)}</div>
+  <p class="mute" style="margin:0;text-align:center">${last?"Za chwilę wyniki końcowe.":"Za chwilę następne pytanie."}</p>`;
+}
+
 function end(mine,rank){
   const medal=["Pierwsze miejsce, gratulacje!","Drugie miejsce, świetnie!","Trzecie miejsce, brawo!"][rank-1];
-  app.innerHTML=`<div class="center"><h1 class="pop">Koniec gry</h1><div class="big">${rank}. miejsce</div>
-  <p style="margin:0;font-size:18px">${mine.score} pkt · ${S.players.length} graczy</p>${medal?`<span class="pill">${medal}</span>`:""}<p class="mute" style="margin:0">Wesołych Świąt!</p></div>`;
+  const r=S.players,tie=r.length>1&&r[0].score===r[1].score;
+  app.innerHTML=`<div class="center" style="flex:none;padding:8px 0"><h1 class="pop">Koniec gry</h1><div class="big">${rank}. miejsce</div>
+  <p style="margin:0;font-size:18px">${mine.score} pkt · ${mine.ok||0}/${S.done} dobrze · ${S.players.length} graczy</p>${medal?`<span class="pill">${medal}</span>`:""}</div>
+  ${r.length>1?`<p style="margin:0;text-align:center;font-weight:800">${tie?"Remis na szczycie!":`Wygrywa ${esc(r[0].name)}!`}</p>`:""}
+  ${Q.awards(r)}
+  <div class="panel"><h2 class="disp" style="font-size:24px;margin-bottom:6px">Wyniki końcowe</h2>${Q.statsTable(r,S.done,me.id)}</div>
+  <p class="mute" style="margin:0;text-align:center">Dzięki za grę!</p>`;
 }
 
 app.addEventListener("click",e=>{
